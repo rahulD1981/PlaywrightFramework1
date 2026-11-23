@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 
-const rawData = JSON.parse(JSON.stringify(require("../TestData/LoginPageTestData.json")));
+const rawData = JSON.parse(JSON.stringify(require("../../TestData/LoginPageTestData.json")));
 const dataSet = Array.isArray(rawData) ? rawData : [rawData]; //convreted data set to array if not an array
-const { POManager } = require("../pages/POManager");
+const { POManager } = require("../../pages/POManager");
 
 const baseURL = "https://www.demoblaze.com/index.html";
 

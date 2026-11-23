@@ -1,0 +1,31 @@
+import TestData from "../../TestData/testdata";
+
+import { test, expect } from "@playwright/test";
+
+const makeAppTestData  =  TestData.makeAppoitmentTestData();
+
+
+for (const [index, appTestData] of makeAppTestData.entries())
+    {
+
+test(`Data Driven Cope 1 - case ${index + 1}`, async ({}) => {
+for (const [index, appTestData] of makeAppTestData.entries())
+        console.log(appTestData.facility)
+        console.log(appTestData.testId)
+        console.log(appTestData.vistDt)
+  })
+
+
+}
+
+for (const app1 of makeAppTestData) {
+
+    test("Data Driven Test Cope Automation", async ({}) => {
+
+        console.log(app1.facility);
+        console.log(app1.testId);
+        console.log(app1.vistDt);
+
+    });
+
+}

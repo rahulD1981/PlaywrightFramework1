@@ -1,8 +1,5 @@
 import { test, expect } from "@playwright/test";
-const dataSet = JSON.parse(JSON.stringify(require("../TestData/LoginPageTestData.json")))
-const {POManager} = require('../pages/POManager');
-
-
+const { POManager } = require("../../pages/POManager");
 
 let signedUpUser: { username: string; password: string } | undefined;
 
@@ -15,7 +12,7 @@ let signedUpUser: { username: string; password: string } | undefined;
   });
 
 
-  test("Data Driven 1", async ({ page }) => {
+  test("SignInToApp and add product1", async ({ page }) => {
   
     const pOManager = new POManager(page);
    const loginPage = pOManager.getLoginPage();
@@ -23,16 +20,16 @@ let signedUpUser: { username: string; password: string } | undefined;
    const cartPage = pOManager.getCartPage();
 
       await loginPage.navigateToLogin();
-        await loginPage.login(dataSet.username,dataSet.password);
+        await loginPage.login("rahuldhoke", "rahuldhoke");
  await page.waitForTimeout(2000);
-    await homePage.addProductToCart(dataSet.productname);
+    await homePage.addProductToCart(testProduct);
     await page.waitForTimeout(1000);
 
     await homePage.navigateToCart();
     await page.waitForTimeout(1000);
 
     await cartPage.waitForCartToLoad();
-    const isProductInCart = await cartPage.isProductInCart(dataSet.productname);
+    const isProductInCart = await cartPage.isProductInCart(testProduct);
     expect(isProductInCart).toBe(true);
 
   });

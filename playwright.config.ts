@@ -16,6 +16,7 @@ export default defineConfig({
     timeout: 5 * 1000,
   },
   fullyParallel: false,
+  globalSetup: path.resolve(__dirname, 'helpers/global-setup.ts'),
   reporter: [['list'], 
             ['html', { open: 'never' }],
           ['allure-playwright', 
@@ -36,7 +37,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'on',
     video: 'retain-on-failure',
-    headless: true,
+    headless: false,
   },
   projects: [
     {

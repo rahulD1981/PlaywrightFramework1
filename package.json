@@ -8,13 +8,14 @@
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "report": "playwright show-report",
-    "testyaml" : "npx playwright test tests/perfect3Reports.spec.ts"
+    "testyaml": "npx playwright test tests/perfect3Reports.spec.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "allure-playwright": "^3.14.0",
