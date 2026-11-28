@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const data of dataSet) {
-  test(`Data Driven For Off ${data.productname}`, async ({ page }) => {
+  test(`Data Driven For Off ${data.productname} @regression`, async ({ page }) => {
     const pOManager = new POManager(page);
     const loginPage = pOManager.getLoginPage();
     const homePage = pOManager.getHomePage();

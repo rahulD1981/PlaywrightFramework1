@@ -18,11 +18,10 @@ test.beforeEach(async ({ page }) => {
   await page.goto(config.appUrl);
 });
 
-  test('Data Driven Test 1', async ({ page }) => {
+  test('Data Driven Test 1 @regression', async ({ page }) => {
   const { faker } = await import('@faker-js/faker');
   console.log(dataset.username, dataset.password)
   
 console.log(faker.person.fullName)
 
   });
-

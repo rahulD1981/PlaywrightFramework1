@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('booking endpoint returns booking details', async ({ request }) => {
+test('booking endpoint returns booking details @regression', async ({ request }) => {
   const response = await request.get(
     'https://restful-booker.herokuapp.com/booking/1'
   );

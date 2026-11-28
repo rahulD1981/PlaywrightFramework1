@@ -13,6 +13,6 @@ test.beforeEach(async ({ page }) => {
   process.env.LOGIN_COKKIES = JSON.stringify(loginCookies);
 });
 
-test('global variable', async () => {
+test('global variable @regression', async () => {
   console.log(`>> Login Cookies: ${process.env.LOGIN_COKKIES}`);
 });

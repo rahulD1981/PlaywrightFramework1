@@ -17,12 +17,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto(config.appUrl);
 });
 
-test('User can log in with an existing account', async () => {
+test('User can log in with an existing account @smoke', async () => {
   await pOManager.loginPage.login('rahuldhoke', 'rahuldhoke');
 });
 
 for (const data of dataSet) {
-  test(`Data Driven For Off ${data.productname}`, async ({ page }) => {
+  test(`Data Driven For Off ${data.productname} @regression`, async ({ page }) => {
   
 
     await pOManager.loginPage.navigateToLogin();

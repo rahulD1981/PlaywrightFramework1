@@ -4,6 +4,6 @@ import { config } from "dotenv";
 
 
 
- test('betbyrole', async ({ page, browserName},testInfo) => {
+ test('betbyrole @smoke', async ({ page, browserName},testInfo) => {
     console.log(`browser name is -- ${browserName}`)
  })

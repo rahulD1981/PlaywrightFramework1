@@ -3,6 +3,6 @@ import { config } from "dotenv";
 
 
 
- test('betbyrole', async ({ page },testInfo) => {
+ test('betbyrole @sanity', async ({ page },testInfo) => {
     console.log(`Cofig run time configuration are -- ${JSON.stringify(testInfo.config)}`)
  })

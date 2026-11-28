@@ -8,7 +8,7 @@ const makeAppTestData  =  TestData.makeAppoitmentTestData();
 for (const [index, appTestData] of makeAppTestData.entries())
     {
 
-test(`Data Driven Cope 1 - case ${index + 1}`, async ({}) => {
+test(`Data Driven Cope 1 - case ${index + 1} @smoke`, async ({}) => {
 for (const [index, appTestData] of makeAppTestData.entries())
         console.log(appTestData.facility)
         console.log(appTestData.testId)
@@ -20,7 +20,7 @@ for (const [index, appTestData] of makeAppTestData.entries())
 
 for (const [index, app1] of makeAppTestData.entries()) {
 
-    test(`Data1 - case ${index + 1}`, async ({}) => {
+    test(`Data1 - case ${index + 1} @regression`, async ({}) => {
 
         console.log(app1.facility);
         console.log(app1.testId);

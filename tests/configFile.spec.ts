@@ -15,7 +15,7 @@ let signedUpUser: { username: string; password: string } | undefined;
   });
 
 
-  test("Data Driven 1", async ({ page }) => {
+  test("Data Driven 1 @sanity", async ({ page }) => {
   
     const pOManager = new POManager(page);
    const loginPage = pOManager.getLoginPage();
@@ -36,4 +36,3 @@ let signedUpUser: { username: string; password: string } | undefined;
     expect(isProductInCart).toBe(true);
 
   });
-

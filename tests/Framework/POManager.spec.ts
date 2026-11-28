@@ -12,7 +12,7 @@ let signedUpUser: { username: string; password: string } | undefined;
   });
 
 
-  test("SignInToApp and add product1", async ({ page }) => {
+  test("SignInToApp and add product1 @sanity", async ({ page }) => {
   
     const pOManager = new POManager(page);
    const loginPage = pOManager.getLoginPage();
@@ -33,4 +33,3 @@ let signedUpUser: { username: string; password: string } | undefined;
     expect(isProductInCart).toBe(true);
 
   });
-

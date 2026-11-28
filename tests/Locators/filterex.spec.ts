@@ -8,7 +8,7 @@ async function addProductToCartByText(page: any, productText: string, buttonName
     .click();
 }
 
- test('betbyrole', async ({ page }) => {
+ test('betbyrole @smoke', async ({ page }) => {
     //best works for boxes
     //logic is first find out all child elements which has same tag exam products below has multiple child obj with tag name products
     await page.goto("https://rahulshettyacademy.com/seleniumPractise/#/");
@@ -17,7 +17,7 @@ async function addProductToCartByText(page: any, productText: string, buttonName
     await page.screenshot({path:'ss.png', fullPage : true})
    })
 
-   test('add product to cart using reusable helper', async ({ page }) => {
+   test('add product to cart using reusable helper @regression', async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/seleniumPractise/#/");
     await page.waitForLoadState('domcontentloaded');
     await addProductToCartByText(page, 'Beetroot - 1 Kg', 'ADD TO CART');

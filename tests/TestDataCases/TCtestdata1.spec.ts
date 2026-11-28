@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 for (const data of dataset) {
 
-  test(`Data Driven Test 1 ${data.productname}`, async ({ page }) => {
+  test(`Data Driven Test 1 ${data.productname} @smoke`, async ({ page }) => {
 
     console.log(data.username, data.password);
 

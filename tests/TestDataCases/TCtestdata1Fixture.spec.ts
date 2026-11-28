@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto(config.appUrl);
 });
 
-customTest('Data Driven Test 1', async ({page, testDataForOrder }: { page: import("@playwright/test").Page; testDataForOrder: { username: string; password: string; productname: string } }) => {
+customTest('Data Driven Test 1 @smoke', async ({page, testDataForOrder }: { page: import("@playwright/test").Page; testDataForOrder: { username: string; password: string; productname: string } }) => {
 
     console.log(testDataForOrder.username, testDataForOrder.password);
 

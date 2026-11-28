@@ -40,7 +40,7 @@ const config = new TestConfig();
   });
 
 for (const data of dataSet) {
-  test(`URL Differet ways ${data.productname}`, async ({ page }) => {
+  test(`URL Differet ways ${data.productname} @smoke`, async ({ page }) => {
      pOManager = new POManager(page);
      loginPage = pOManager.getLoginPage();
      homePage = pOManager.getHomePage();

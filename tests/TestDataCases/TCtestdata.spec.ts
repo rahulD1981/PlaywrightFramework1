@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto(config.appUrl);
 });
 
-  test('Data Driven Test 1', async ({ page }) => {
+  test('Data Driven Test 1 @sanity', async ({ page }) => {
   console.log(dataset.username, dataset.password)
   
 
@@ -39,4 +39,3 @@ test.beforeEach(async ({ page }) => {
     console.log(dataset.productname);
     expect(isProductInCart).toBe(true);
   });
-

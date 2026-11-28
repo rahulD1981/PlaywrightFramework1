@@ -17,7 +17,7 @@ test.describe("All Login related test cases", () => {
     await page.goto(baseURL);
   });
 
-  test("User Can Sign up with a new Account", async ({ page }) => {
+  test("User Can Sign up with a new Account @sanity", async ({ page }) => {
     const signUpPage = new SignUpPage(page);
     signedUpUser = {
       username: `rahul_${Date.now()}`,
@@ -31,7 +31,7 @@ test.describe("All Login related test cases", () => {
     expect(alertMessage).toContain("Sign up successful");
   });
 
-  test("User can login, add a product to cart and verify it", async ({ page }) => {
+  test("User can login, add a product to cart and verify it @smoke", async ({ page }) => {
     expect(signedUpUser).toBeDefined();
 
     const loginPage = new LoginPage(page);

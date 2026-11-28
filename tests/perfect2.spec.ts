@@ -18,7 +18,7 @@ const config = new TestConfig();
  });
 
 for (const data of dataSet) {
-  test(`Data Driven For Off ${data.productname}`, async ({ page }) => {
+  test(`Data Driven For Off ${data.productname} @regression`, async ({ page }) => {
   
 
     await pOManager.loginPage.navigateToLogin();

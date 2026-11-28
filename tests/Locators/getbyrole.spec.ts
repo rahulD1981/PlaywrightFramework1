@@ -3,7 +3,7 @@ import { asyncWrapProviders } from "node:async_hooks";
 import path from "node:path";
 
 
- test('betbyrole', async ({ page }) => {
+ test('betbyrole @smoke', async ({ page }) => {
     await page.goto("https://naveenautomationlabs.com/opencart/index.php?route=account/login");
     await page.waitForLoadState('domcontentloaded')
     await page.getByRole("button", {name:"Login"}).click()
@@ -13,4 +13,3 @@ await  page.getByRole("link", {name : 'Desktops'}).click();
 await page.getByRole("link", {name : "Mac (1)"}).click()
  await page.screenshot({path:'ss.png', fullPage : true})
    })
-
