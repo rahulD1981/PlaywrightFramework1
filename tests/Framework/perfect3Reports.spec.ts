@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-import { TestConfig } from '../TestConfig';
-import { POManager } from "../pages/POManager";
+import { TestConfig } from '../../TestConfig';
+import { POManager } from "../../pages/POManager";
 
-const rawData = JSON.parse(JSON.stringify(require("../TestData/LoginPageTestData.json")));
+const rawData = JSON.parse(JSON.stringify(require("../../TestData/LoginPageTestData.json")));
 const dataSet = Array.isArray(rawData) ? rawData : [rawData]; //convreted data set to array if not an array
 
 
