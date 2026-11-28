@@ -1,12 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { SignUpPage } from "../pages/SignUpPage";
-import { LoginPage } from "../pages/LoginPage";
-import { HomePage } from "../pages/HomePage";
-import { CartPage } from "../pages/CartPage";
-import { TestConfig } from '../TestConfig';
-import { POManager } from "../pages/POManager";
+import { LoginPage } from "../../pages/LoginPage";
+import { HomePage } from "../../pages/HomePage";
+import { CartPage } from "../../pages/CartPage";
+import { TestConfig } from '../../TestConfig';
+import { POManager } from "../../pages/POManager";
 
-const rawData = JSON.parse(JSON.stringify(require("../TestData/LoginPageTestData.json")));
+const rawData = JSON.parse(JSON.stringify(require("../../TestData/LoginPageTestData.json")));
 const dataSet = Array.isArray(rawData) ? rawData : [rawData]; //convreted data set to array if not an array
 /*
 const baseURL = "https://www.demoblaze.com/index.html";

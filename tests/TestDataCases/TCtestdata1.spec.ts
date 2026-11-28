@@ -5,7 +5,7 @@ import { TestConfig } from "../../TestConfig";
 import { POManager } from "../../pages/POManager";
 
 // Convert JSON file into JavaScript object
-const dataset = require("../TestData/TCtestdata1.json");
+const dataset = require("../../TestData/TCtestdata1.json");
 
 let pOManager: POManager;
 

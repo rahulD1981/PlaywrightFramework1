@@ -4,7 +4,7 @@ import { TestConfig } from '../../TestConfig';
 import { POManager } from "../../pages/POManager";
 
 //converting json file to java script object
-const dataset  =  JSON.parse(JSON.stringify(require("../TestData/TCtestdata.json")))
+const dataset  =  JSON.parse(JSON.stringify(require("../../TestData/TCtestdata.json")))
 
 //const rawData = JSON.parse(JSON.stringify(require("../TestData/tdone.json")))
 //const dataset = Array.isArray(rawData) ? rawData : [rawData]; //convreted data set to array if not an array

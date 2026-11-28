@@ -1,12 +1,9 @@
 
 import { test, expect } from "@playwright/test";
-const {customTest}  =  require('../Utils/testBase')
+import { customTest } from '../../Utils/testBase';
 
 import { TestConfig } from "../../TestConfig";
 import { POManager } from "../../pages/POManager";
-
-// Convert JSON file into JavaScript object
-const dataset = require("../TestData/TCtestdata1.json");
 
 let pOManager: POManager;
 

@@ -18,9 +18,9 @@ for (const [index, appTestData] of makeAppTestData.entries())
 
 }
 
-for (const app1 of makeAppTestData) {
+for (const [index, app1] of makeAppTestData.entries()) {
 
-    test("Data Driven Test Cope Automation", async ({}) => {
+    test(`Data1 - case ${index + 1}`, async ({}) => {
 
         console.log(app1.facility);
         console.log(app1.testId);
