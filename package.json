@@ -8,7 +8,7 @@
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "report": "playwright show-report",
-    "testyaml": "npx playwright test tests/Framework/perfect3Reports.spec.ts"
+    "testyaml": "npx playwright test tests"
   },
   "keywords": [],
   "author": "",
