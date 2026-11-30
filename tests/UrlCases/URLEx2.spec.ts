@@ -20,5 +20,9 @@ test('User can log in with an existing account @smoke', async () => {
   const username = process.env.USER_NAME;
   const password = process.env.PASSWORD;
 
+    await pOManager.loginPage.navigateToLogin();
+    await pOManager.loginPage.login(username!, password!);
+    
+
 });
 

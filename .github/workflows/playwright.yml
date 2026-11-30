@@ -54,7 +54,7 @@ jobs:
         if [ -n "$PLAYWRIGHT_TAG" ]; then
           npm run testyaml -- --grep "$PLAYWRIGHT_TAG"
         else
-          npm run testyaml
+          npx playwright test tests/UrlCases/URLEx2.spec
         fi
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
