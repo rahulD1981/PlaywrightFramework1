@@ -40,14 +40,16 @@ const baseURL = process.env.URL || process.env.URL_Dev || process.env.URL_QA || 
   },
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'chrome',
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
-    /*
+    {
+      name: 'edge',
+      use: { ...devices['Desktop Chrome'], channel: 'msedge' },
+    },
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
-    */
   ],
 });

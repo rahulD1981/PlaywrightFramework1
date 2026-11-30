@@ -20,6 +20,15 @@ on:
           - 'https://www.demoblaze1.com'
           - 'https://www.demoblaze.2com'
         default: 'https://www.demoblaze.com'
+      browser:
+        description: Select the browser to run tests in
+        required: true
+        type: choice
+        options:
+          - chrome
+          - edge
+          - firefox
+        default: chrome
   push:
     branches: [ main, master ]
   pull_request:
@@ -33,6 +42,8 @@ jobs:
       USER_NAME: ${{secrets.USER_NAME}}
       PASSWORD: ${{secrets.PASSWORD}}
       PLAYWRIGHT_TAG: ${{ github.event.inputs.test_tag }}
+      PLAYWRIGHT_PROJECT: ${{ github.event.inputs.browser || 'chrome' }}
+      PLAYWRIGHT_BROWSER: ${{ github.event.inputs.browser || 'chrome' }}
       URL: ${{ github.event.inputs.app_url || secrets.BASE_URL || 'https://www.demoblaze.com' }}
     steps:
     - uses: actions/checkout@v6
@@ -42,7 +53,14 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      run: |
+        case "$PLAYWRIGHT_BROWSER" in
+          chrome) browser_to_install=chrome ;;
+          edge) browser_to_install=msedge ;;
+          firefox) browser_to_install=firefox ;;
+          *) echo "Unsupported browser: $PLAYWRIGHT_BROWSER"; exit 1 ;;
+        esac
+        npx playwright install --with-deps "$browser_to_install"
     - name: Setup Java
       uses: actions/setup-java@v5
       with: 
@@ -52,9 +70,9 @@ jobs:
     - name: Run Playwright tests
       run: |
         if [ -n "$PLAYWRIGHT_TAG" ]; then
-          npm run testyaml -- --grep "$PLAYWRIGHT_TAG"
+          npm run testyaml -- --grep "$PLAYWRIGHT_TAG" --project "$PLAYWRIGHT_PROJECT"
         else
-          npx playwright test tests/UrlCases/URLEx2.spec
+          npx playwright test tests/UrlCases/URLEx2.spec --project "$PLAYWRIGHT_PROJECT"
         fi
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
@@ -66,9 +84,9 @@ jobs:
     - name: Upload Test Results
       run: |
         if [ -n "$PLAYWRIGHT_TAG" ]; then
-          npm run testyaml -- --grep "$PLAYWRIGHT_TAG"
+          npm run testyaml -- --grep "$PLAYWRIGHT_TAG" --project "$PLAYWRIGHT_PROJECT"
         else
-          npm run testyaml
+          npm run testyaml -- --project "$PLAYWRIGHT_PROJECT"
         fi
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
