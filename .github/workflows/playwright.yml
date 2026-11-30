@@ -11,6 +11,15 @@ on:
           - '@sanity'
           - '@regression'
         default: '@smoke'
+      app_url:
+        description: Select the application environment to test
+        required: true
+        type: choice
+        options:
+          - 'https://www.demoblaze.com'
+          - 'https://www.demoblaze1.com'
+          - 'https://www.demoblaze.2com'
+        default: 'https://www.demoblaze.com'
   push:
     branches: [ main, master ]
   pull_request:
@@ -24,6 +33,7 @@ jobs:
       USER_NAME: ${{secrets.USER_NAME}}
       PASSWORD: ${{secrets.PASSWORD}}
       PLAYWRIGHT_TAG: ${{ github.event.inputs.test_tag }}
+      URL: ${{ github.event.inputs.app_url || secrets.BASE_URL || 'https://www.demoblaze.com' }}
     steps:
     - uses: actions/checkout@v6
     - uses: actions/setup-node@v6

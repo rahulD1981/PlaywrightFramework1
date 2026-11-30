@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { TestConfig } from "../TestConfig";
 const dataSet = JSON.parse(JSON.stringify(require("../TestData/LoginPageTestData.json")))
 const {POManager} = require('../pages/POManager');
 
@@ -6,12 +7,12 @@ const {POManager} = require('../pages/POManager');
 
 let signedUpUser: { username: string; password: string } | undefined;
 
-  const baseURL = "https://www.demoblaze.com/index.html";
+  const baseURL = new TestConfig().appUrl;
   const testProduct = "Nexus 6";
   const testPassword = "Test@1234";
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(baseURL);
+    await page.goto(`${baseURL}/index.html`);
   });
 
 

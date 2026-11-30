@@ -1,13 +1,14 @@
 import { test, expect } from "@playwright/test";
+import { TestConfig } from "../../TestConfig";
 
 const rawData = JSON.parse(JSON.stringify(require("../../TestData/LoginPageTestData.json")));
 const dataSet = Array.isArray(rawData) ? rawData : [rawData]; //convreted data set to array if not an array
 const { POManager } = require("../../pages/POManager");
 
-const baseURL = "https://www.demoblaze.com/index.html";
+const baseURL = new TestConfig().appUrl;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto(baseURL);
+  await page.goto(`${baseURL}/index.html`);
 });
 
 for (const data of dataSet) {

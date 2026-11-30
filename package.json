@@ -8,7 +8,11 @@
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "report": "playwright show-report",
-    "testyaml": "npx playwright test tests"
+    "testyaml": "npx playwright test tests",
+    "testjordon": "npx playwright test tests/UrlCases/urlJordonHandling.spec.ts",
+    "testjordon:qa": "set \"TEST_ENV=qa\" && npx playwright test tests/UrlCases/urlJordonHandling.spec.ts",
+
+    "URLEx1": "npx playwright test tests/UrlCases/URLEx2.spec"
   },
   "keywords": [],
   "author": "",

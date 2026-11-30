@@ -3,12 +3,10 @@ import { on } from 'cluster';
 
 import dotenv from 'dotenv';
 import path from 'path';
-
 dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-const baseURL = process.env.URL || 'https://www.GOOGLE.com';
-
-export default defineConfig({
+const baseURL = process.env.URL || process.env.URL_Dev || process.env.URL_QA || process.env.URL_PROD
+;export default defineConfig({
+   
   testDir: './tests',
   timeout: 30 * 1000,
   retries: 2,
@@ -33,7 +31,8 @@ export default defineConfig({
         ],
 
   use: {
-    baseURL,
+     baseURL: baseURL,
+   
     trace: process.env.CI ? 'on' : 'on-first-retry',
     screenshot: 'on',
     video: 'retain-on-failure',

@@ -3,18 +3,19 @@ import { SignUpPage } from "../pages/SignUpPage";
 import { LoginPage } from "../pages/LoginPage";
 import { HomePage } from "../pages/HomePage";
 import { CartPage } from "../pages/CartPage";
+import { TestConfig } from "../TestConfig";
 
 let signedUpUser: { username: string; password: string } | undefined;
 
 test.describe.configure({ mode: "serial" });
 
 test.describe("All Login related test cases", () => {
-  const baseURL = "https://www.demoblaze.com/index.html";
+  const baseURL = new TestConfig().appUrl;
   const testProduct = "Nexus 6";
   const testPassword = "Test@1234";
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(baseURL);
+    await page.goto(`${baseURL}/index.html`);
   });
 
   test("User Can Sign up with a new Account @sanity", async ({ page }) => {
