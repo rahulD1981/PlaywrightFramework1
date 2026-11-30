@@ -36,7 +36,7 @@ const baseURL = process.env.URL || process.env.URL_Dev || process.env.URL_QA || 
     trace: process.env.CI ? 'on' : 'on-first-retry',
     screenshot: 'on',
     video: 'retain-on-failure',
-    headless: false,
+    headless: true,
   },
   projects: [
     {
