@@ -9,8 +9,7 @@ Pipeline Stages:
 3. Install Playwright Browsers & Dependencies: Installs Playwright browsers and copies the .env.example file to .env if it doesn't exist.
 4. Run Playwright Tests: Executes the selected Playwright test suite with the specified browser and mode (headless or headed).
 5. Post Actions: Archives test reports, publishes JUnit and Allure reports, and cleans up allure-results on success.
-6. Email Notification: Sends an email notification with the build status and links to the reports.
-7. Parameters: Allows users to select the test suite, browser, and mode for the test execution.
+6. Parameters: Allows users to select the test suite, browser, and mode for the test execution.
 
 */
 
@@ -75,10 +74,6 @@ pipeline {
       archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
       junit testResults: 'reports/results.xml', allowEmptyResults: true
       allure includeProperties: false, results: [[path: 'allure-results']]
-      emailext(
-        subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
-        body: """
-            <h2>Playwright Test Execution Report</h2>
       }
     }
   }
