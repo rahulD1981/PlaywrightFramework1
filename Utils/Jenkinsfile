@@ -74,6 +74,10 @@ pipeline {
       archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
       junit testResults: 'reports/results.xml', allowEmptyResults: true
       allure includeProperties: false, results: [[path: 'allure-results']]
+    }
+    success {
+      script {
+        powershell 'Remove-Item -Recurse -Force allure-results'
       }
     }
   }
