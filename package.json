@@ -9,10 +9,10 @@
     "test:debug": "playwright test --debug",
     "report": "playwright show-report",
     "testyaml": "npx playwright test tests",
-    "testjordon": "npx playwright test tests/UrlCases/urlJordonHandling.spec.ts",
-    "testjordon:qa": "set \"TEST_ENV=qa\" && npx playwright test tests/UrlCases/urlJordonHandling.spec.ts",
+    "testjordon": "npx playwright test tests/WebAutomation/urlJordonHandling.spec.ts",
+    "testjordon:qa": "set \"TEST_ENV=qa\" && npx playwright test tests/WebAutomation/urlJordonHandling.spec.ts",
 
-    "URLEx1": "npx playwright test tests/UrlCases/URLEx2.spec"
+    "URLEx1": "npx playwright test tests/WebAutomation/URLEx2.spec.ts"
   },
   "keywords": [],
   "author": "",
